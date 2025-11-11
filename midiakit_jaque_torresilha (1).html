@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mídia Kit - Jaque Torresilha</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: #f5f3f0; padding: 30px 20px; color: #3d3d3d; }
+        .container { max-width: 950px; margin: 0 auto; background: white; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 40px rgba(0,0,0,0.06); }
+        .header { background: linear-gradient(135deg, #8b9d83 0%, #6d7f65 100%); color: white; padding: 60px 50px; text-align: center; }
+        .header h1 { font-size: 44px; margin-bottom: 12px; font-weight: 600; letter-spacing: 0.5px; }
+        .header p { font-size: 17px; font-weight: 300; opacity: 0.95; margin-bottom: 24px; letter-spacing: 0.3px; }
+        .location-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.18); padding: 10px 26px; border-radius: 30px; font-size: 14px; font-weight: 400; backdrop-filter: blur(10px); }
+        .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; height: 340px; }
+        .photo-item { width: 100%; height: 100%; object-fit: cover; filter: brightness(0.96); transition: all 0.4s ease; }
+        .photo-item:hover { filter: brightness(1); transform: scale(1.02); z-index: 10; }
+        .section { padding: 55px 50px; }
+        .section-alt { background: #fafaf8; }
+        .section-title { font-size: 28px; color: #6d7f65; margin-bottom: 32px; font-weight: 600; letter-spacing: -0.5px; position: relative; padding-bottom: 16px; }
+        .section-title::after { content: ''; position: absolute; bottom: 0; left: 0; width: 55px; height: 3px; background: #8b9d83; border-radius: 2px; }
+        .about-section { background: linear-gradient(135deg, #f5f1ed 0%, #ebe7e2 100%); padding: 50px; border-radius: 18px; margin-bottom: 40px; border: 1px solid #e3ddd6; }
+        .about-section h2 { font-size: 28px; color: #6d7f65; margin-bottom: 24px; font-weight: 600; letter-spacing: -0.5px; }
+        .about-section p { font-size: 16px; line-height: 1.9; color: #4a4a4a; margin-bottom: 16px; font-weight: 400; }
+        .highlight-main { background: linear-gradient(135deg, #e8ede6 0%, #d9e3d6 100%); padding: 48px; border-radius: 18px; margin-bottom: 40px; text-align: center; border: 1px solid #d1dece; }
+        .highlight-main h2 { font-size: 29px; margin-bottom: 20px; color: #4a5d47; font-weight: 600; letter-spacing: -0.5px; }
+        .highlight-main p { font-size: 16px; line-height: 1.8; color: #5a6957; margin-bottom: 14px; font-weight: 400; }
+        .highlight-main strong { color: #3d5240; font-weight: 600; }
+        .info-box { background: linear-gradient(135deg, #a89b8e 0%, #8d8075 100%); color: white; padding: 42px; border-radius: 18px; margin-bottom: 40px; }
+        .info-box h3 { font-size: 23px; margin-bottom: 18px; font-weight: 600; letter-spacing: -0.3px; }
+        .info-box p { font-size: 15.5px; line-height: 1.8; opacity: 0.95; font-weight: 300; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .stat-card { background: linear-gradient(135deg, #8b9d83 0%, #6d7f65 100%); padding: 35px 30px; border-radius: 16px; text-align: center; color: white; transition: transform 0.3s ease; }
+        .stat-card:hover { transform: translateY(-4px); }
+        .stat-number { font-size: 38px; font-weight: 600; margin-bottom: 8px; letter-spacing: -1px; }
+        .stat-label { font-size: 13px; opacity: 0.9; text-transform: uppercase; letter-spacing: 1.2px; font-weight: 400; }
+        .highlights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 24px; margin-bottom: 40px; }
+        .highlight-card { background: #fafaf8; padding: 32px; border-radius: 16px; border-left: 4px solid #8b9d83; transition: all 0.3s ease; }
+        .highlight-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,0.08); transform: translateY(-2px); }
+        .highlight-card h3 { color: #6d7f65; margin-bottom: 14px; font-size: 18px; font-weight: 600; letter-spacing: -0.3px; }
+        .highlight-card p { color: #5a5a5a; line-height: 1.7; font-size: 15px; font-weight: 400; }
+        .highlight-card.special { background: linear-gradient(135deg, #e8ede6 0%, #d9e3d6 100%); border-left-color: #6d7f65; }
+        .highlight-card.special h3 { color: #4a5d47; }
+        .highlight-card.special p { color: #5a6957; }
+        .cta-section { background: linear-gradient(135deg, #8b9d83 0%, #6d7f65 100%); color: white; padding: 50px 45px; text-align: center; border-radius: 18px; margin: 30px 50px 50px; }
+        .cta-section h2 { font-size: 30px; margin-bottom: 16px; font-weight: 600; letter-spacing: -0.5px; }
+        .cta-section p { font-size: 17px; margin-bottom: 24px; opacity: 0.95; font-weight: 300; }
+        .contact-info { font-size: 16px; font-weight: 400; line-height: 1.9; letter-spacing: 0.2px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>JAQUE TORRESILHA</h1>
+            <p>Fitness · Autoconhecimento · Lifestyle</p>
+            <div class="location-badge"><span>Viana do Castelo, Portugal</span></div>
+        </div>
+        <div class="photo-grid">
+            <img src="foto1.jpg" alt="Jaque - Porto" class="photo-item">
+            <img src="foto2.jpg" alt="Jaque - Fitness" class="photo-item">
+            <img src="foto3.jpg" alt="Jaque - Lifestyle" class="photo-item">
+        </div>
+        <div class="section">
+            <div class="about-section">
+                <h2>Sobre Mim</h2>
+                <p>Sou Jaque Torresilha, criadora de conteúdo fitness e apaixonada por movimento, saúde e autoconhecimento. Após eliminar 20 kg, transformei o meu estilo de vida e hoje partilho uma rotina real e inspiradora, mostrando que é possível evoluir com leveza, disciplina e propósito.</p>
+                <p>Atualmente moro em Viana do Castelo, Portugal, onde produzo conteúdos que unem treino, alimentação equilibrada e mindset positivo, inspirando pessoas a cuidarem do corpo e da mente de forma saudável e sustentável. O meu foco é motivar e conectar por meio de histórias verdadeiras e consistência.</p>
+            </div>
+        </div>
+        <div class="cta-section">
+            <h2>Vamos Criar Algo Incrível Juntos?</h2>
+            <p>Pronta para transformar a sua marca numa história de conexão genuína</p>
+            <div class="contact-info">
+                jaquetcampos@gmail.com<br>
+                Instagram: @jaque.torresilha<br>
+                Disponível em todo Portugal
+            </div>
+        </div>
+    </div>
+</body>
+</html>
